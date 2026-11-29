@@ -26,13 +26,17 @@ def conectar_banco():
 def index():
     return render_template("index.html")
 
-@app.route("/createUser")
+@app.route("/usuario/criar")
 def criarUser():
     return render_template("criarUser.html")
 
 @app.route("/pedidos")
 def pedidos():
     return render_template("pedidos.html")
+
+@app.route("/pedido/criar", methods=["GET","POST"])
+def criarPedido():
+    return render_template("criarPedido.html")
 
 @app.route("/login", methods=["GET","POST"])
 def loginUser():

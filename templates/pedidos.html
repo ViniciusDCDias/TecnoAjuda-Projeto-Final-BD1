@@ -12,10 +12,10 @@
             <div class="busca fa-solid fa-search">
                 <input type="text" name="buscar" id="buscar" placeholder="buscar">
             </div>
-            <div class="criar">
+            <button class="criar" onclick="url_for()">
                 <div class="fa-solid fa-plus"></div>
                 <p>Adicionar Pedido</p>
-            </div>
+            </button>
         </div>
         <div id="pedidos">
             <p>Carregando Pedidos...</p>
@@ -25,5 +25,10 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="https://kit.fontawesome.com/8ba30ef0ea.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/8ba30ef0ea.js" crossorigin="anonymous"></script>
+    <script>
+        function url_for(){
+            window.location.replace(`{{ url_for('criarPedido') }}`)
+        }
+    </script>
 {% endblock %}
