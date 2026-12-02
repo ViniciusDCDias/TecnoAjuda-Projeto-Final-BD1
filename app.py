@@ -36,15 +36,38 @@ def pedidos():
 
 @app.route("/pedido/criar", methods=["GET","POST"])
 def criarPedido():
-    # 1° etapa - ver se o usuário está conectado
+    # ver se o usuário está conectado
     if "usu_id" not in session:
-        return render_template("loginUser", erro = "O usuário não está logado!")
+        return render_template("loginUser.html", erro = "O usuário não está logado!")
     
-    # 2° etapa - 
+
     if request.method == 'POST':
+        
         nome = request.form.get("nome", '').strip() 
-        descrição = request.form.get("descrição", '').strip()
-        # o request.form.get() é utilizado para recuperar os dados que o usuário enviou pelo formulário HTML e armazená-los nas variáveis Python.
+        descricao = request.form.get("descricao", '').strip()
+
+  
+        usu_id = session["usu_id"] # recupera o ID armazenado durante o login
+
+  
+        if not nome or not descricao: # verifica se tem algum campo vazio
+            return render_template ("criarPedido.html", erro = "Preencha todos os campos")
+
+        conexao = conectar_banco() #função criada separadamente para estabelecer a conexão entre Python (Flask) e MySQL. -> CONECTAR_BANCO()
+
+        try:
+            with conexao.cursor() as cursor: # cursor.execute -> executa o comando SQL
+                cursor.execute( "INSERT INTO pedidos (nome,descricao,usu_id) VALUES (%s, %s, %s)", (nome, descricao, usu_id)) # %s é um marcador de posição
+            conexao.commit() # confirma a alteração no banco de dados
+
+        except Exception:
+            conexao.rollback()
+            return render_template("criarPedido.html", erro = "Erro ao cadastrar o pedido!")
+
+        finally:
+            conexao.close()
+
+        return redirect(url_for("pedidos"))
     
     return render_template("criarPedido.html")
 
