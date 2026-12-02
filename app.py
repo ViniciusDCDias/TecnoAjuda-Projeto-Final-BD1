@@ -36,6 +36,16 @@ def pedidos():
 
 @app.route("/pedido/criar", methods=["GET","POST"])
 def criarPedido():
+    # 1° etapa - ver se o usuário está conectado
+    if "usu_id" not in session:
+        return render_template("loginUser", erro = "O usuário não está logado!")
+    
+    # 2° etapa - 
+    if request.method == 'POST':
+        nome = request.form.get("nome", '').strip() 
+        descrição = request.form.get("descrição", '').strip()
+        # o request.form.get() é utilizado para recuperar os dados que o usuário enviou pelo formulário HTML e armazená-los nas variáveis Python.
+    
     return render_template("criarPedido.html")
 
 @app.route("/login", methods=["GET","POST"])
