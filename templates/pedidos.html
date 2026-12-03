@@ -18,7 +18,21 @@
             </button>
         </div>
         <div id="pedidos">
-            <p>Carregando Pedidos...</p>
+            {% if erro %}
+                <p class="mensagem-erro" role="alert">{{ erro }}</p>
+            {% else %}
+                {% for pedido in pedidos %}
+                    <article class="pedido">
+                        <h2>{{ pedido.ped_nome }}</h2>
+                        <p>{{ pedido.ped_descricao }}</p>
+
+                        <p><strong>Solicitante:</strong> {{ pedido.usu_nome }}</p>
+                        <p><strong>E-mail:</strong> {{ pedido.usu_email }}</p>
+                    </article>
+                {% else %}
+                    <p>Nenhum pedido cadastrado.</p>
+                {% endfor %}
+            {% endif %}
         </div>
     </div>
 </main>

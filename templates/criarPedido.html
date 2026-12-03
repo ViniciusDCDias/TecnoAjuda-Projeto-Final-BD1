@@ -1,3 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Criação de Pedidos - TecnoAjuda{% endblock %}
+{% block head %} 
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/criarPedido.css') }}">
+{% endblock %}
+{% block content %}
+    <main>
+        <h2>Registrar pedido de ajuda</h2>
+
+    <form action="{{ url_for('criarPedido') }}" method="POST">
+
+        <div>
+            <label for="nome">Nome do pedido:</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex: Problema no computador" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="descricao">Descrição do problema:</label>
+            <textarea id="descricao" name="descricao" placeholder="Descreva seu problema..." required></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Enviar pedido</button>
+
+    </form>
 
 {% extends 'base.html' %}
 

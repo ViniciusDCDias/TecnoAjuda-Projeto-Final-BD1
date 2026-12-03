@@ -47,10 +47,45 @@ def criarUser():
 
 @app.route("/pedidos")
 def pedidos():
-    return render_template("pedidos.html")
+    conexao = None
+    try:
+        conexao = conectar_banco()
+        with conexao.cursor() as cursor:
+            cursor.execute(
+                "select p.ped_nome,p.ped_descricao,u.usu_nome,u.usu_email from pedidos p inner join usuarios u on p.ped_id_user = u.usu_id"
+            )
+            pedidos = cursor.fetchall()
+    except Exception as erro:
+        print(erro)
+        return render_template("pedidos.html", erro="Não foi possível carregar os pedidos. Tente novamente mais tarde."), 500
+    finally:
+        if conexao is not None:
+            conexao.close()
+    return render_template("pedidos.html",pedidos=pedidos)
 
 @app.route("/pedido/criar", methods=["GET","POST"])
 def criarPedido():
+    # ver se o usuário está conectado
+    if "usu_id" not in session:
+        return render_template("loginUser.html", erro = "O usuário não está logado!")
+    if request.method == 'POST':
+        nome = request.form.get("nome", '').strip() 
+        descricao = request.form.get("descricao", '').strip()
+        usu_id = session["usu_id"] # recupera o ID armazenado durante o login
+        if not nome or not descricao: # verifica se tem algum campo vazio
+            return render_template ("criarPedido.html", erro = "Preencha todos os campos")
+        conexao = conectar_banco()
+        try:
+            with conexao.cursor() as cursor: # cursor.execute -> executa o comando SQL
+                cursor.execute( "INSERT INTO pedidos (ped_nome,ped_descricao,ped_id_user) VALUES (%s, %s, %s)", (nome, descricao, usu_id)) # %s é um marcador de posição
+            conexao.commit() # confirma a alteração no banco de dados
+        except Exception:
+            print(Exception)
+            conexao.rollback()
+            return render_template("criarPedido.html", erro = "Erro ao cadastrar o pedido!")
+        finally:
+            conexao.close()
+        return redirect(url_for("pedidos"))
     return render_template("criarPedido.html")
 
 @app.route("/login", methods=["GET","POST"])
