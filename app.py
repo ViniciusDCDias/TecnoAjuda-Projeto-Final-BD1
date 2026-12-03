@@ -113,5 +113,10 @@ def loginUser():
 def contatos():
     return render_template("contato.html")
 
+@app.route('/logout', methods=["POST"])
+def logoutUser():
+    session.clear()
+    return redirect(url_for('loginUser'))
+
 if __name__ == "__main__":
     app.run(debug=True)

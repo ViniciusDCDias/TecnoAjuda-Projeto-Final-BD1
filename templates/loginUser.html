@@ -6,32 +6,36 @@
 
 {% block title %}Login - TecnoAjuda{% endblock %}
 
-{% block content%}
+{% block content %}
+<div class="login-page">
     <div class="formulario_total">
-        <h2>Login de Usuario:</h2>
+        <h2>Login de usuário</h2>
         <form action="{{ url_for('loginUser') }}" method="post">
-        <fieldset>
-            <div class="Nome_email_senha">
-            <label for="email">Digite seu e-mail:</label><br>
-            <input type="email" id="email" name="email" placeholder="Digite seu e-mail">
-            </div>
-            <div class="Nome_email_senha">
-            <label for="senha">Senha:</label><br>
-            <input type="password" id="senha" name="senha" maxlength="10" placeholder="Digite sua Senha">
-            </div>
-            <br>
-            <div class="button-group">
-            <input type="submit" value="Enviar" class="botao btn-enviar">
-            <input type="reset" value="Resetar" class="botao btn-reset">
-            </div>
-        </fieldset>
+            <fieldset>
+                <div class="Nome_email_senha">
+                    <label for="email">Digite seu e-mail:</label><br>
+                    <input type="email" id="email" name="email"
+                           placeholder="Digite seu e-mail">
+                </div>
+                <div class="Nome_email_senha">
+                    <label for="senha">Senha:</label><br>
+                    <input type="password" id="senha" name="senha"
+                           maxlength="10" placeholder="Digite sua senha">
+                </div>
+                <div class="button-group">
+                    <input type="submit" value="Enviar" class="botao btn-enviar">
+                    <input type="reset" value="Resetar" class="botao btn-reset">
+                </div>
+            </fieldset>
         </form>
     </div>
+</div>
 {% endblock %}
+
 {% block scripts %}
     {% if erro %}
         <script>
-            alert('{{ erro }}')
+            alert("{{ erro }}");
         </script>
     {% endif %}
 {% endblock %}

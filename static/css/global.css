@@ -77,9 +77,30 @@ nav a:hover {
     background-color: #168aad;
 }
 
+nav form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-logout {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-logout i {
+    font-size: 24px;
+    color: #eee;
+}
+
+.btn-logout:hover i {
+    color: #ff4444;
+}
+
 main {
-    width: 85%;
-    max-width: 1000px;
+    width: 100%;
+    max-width: 95vw;
     margin: 35px auto;
 }
 
