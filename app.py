@@ -29,20 +29,24 @@ def index():
 @app.route("/usuario/criar", methods=["GET", "POST"])
 def criarUser():
     if request.method == "POST":
-        conexao = conectar_banco()
-        with conexao.cursor() as cursor:
-            nome = request.form.get('usu_nome')
-            email = request.form.get('usu_email')
-            senha = request.form.get('usu_senha')
-            if not nome or not email or not senha:
-                conexao.close()
-                return render_template("criarUser.html", erro="Esta faltando campos para serem preenchidos")
-            cursor.execute(
-                "INSERT INTO usuarios (usu_nome, usu_email, usu_senha) VALUES (%s, %s, %s)",
-                (nome, email, senha))
-            conexao.commit()
-        conexao.close()
-        return redirect(url_for('loginUser'))
+        try:
+            conexao = conectar_banco()
+            with conexao.cursor() as cursor:
+                nome = request.form.get('usu_nome')
+                email = request.form.get('usu_email')
+                senha = request.form.get('usu_senha')
+                if not nome or not email or not senha:
+                    conexao.close()
+                    return render_template("criarUser.html", erro="Esta faltando campos para serem preenchidos")
+                cursor.execute(
+                    "INSERT INTO usuarios (usu_nome, usu_email, usu_senha) VALUES (%s, %s, %s)",
+                    (nome, email, senha))
+                conexao.commit()
+            conexao.close()
+            return redirect(url_for('loginUser'))
+        except Exception as erro:
+            print(erro)
+            return render_template('criarUser.html', erro="Não foi possivel cadastrar usuarios, tente novamente mais tarde")
     return render_template("criarUser.html")
 
 @app.route("/pedidos")
@@ -79,8 +83,8 @@ def criarPedido():
             with conexao.cursor() as cursor: # cursor.execute -> executa o comando SQL
                 cursor.execute( "INSERT INTO pedidos (ped_nome,ped_descricao,ped_id_user) VALUES (%s, %s, %s)", (nome, descricao, usu_id)) # %s é um marcador de posição
             conexao.commit() # confirma a alteração no banco de dados
-        except Exception:
-            print(Exception)
+        except Exception as erro:
+            print(erro)
             conexao.rollback()
             return render_template("criarPedido.html", erro = "Erro ao cadastrar o pedido!")
         finally:
@@ -104,7 +108,7 @@ def loginUser():
             cursor.close()
             conexao.close()
             if dadosUser is None:
-                return render_template('loginUser.html',erro="Usuario não cadastrado, verifique se os dados inseridos estão corretos")
+                return render_template('loginUser.html',erro="Email ou Senha Incorretos")
         session["usu_id"] = dadosUser['usu_id']
         return redirect(url_for('pedidos'))
     return render_template("loginUser.html")
