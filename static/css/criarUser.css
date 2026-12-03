@@ -1,0 +1,104 @@
+
+main {
+    padding: 30px 20px;
+}
+
+.cadastro-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 20rem;
+    background-color: #191c2b;
+    border-radius: 20px;
+    margin: 30px auto;
+    color: #eee;
+}
+
+.cadastro-container h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 25px;
+    color: #35b8df;
+    font-weight: 500;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.formulario-cadastro {
+    width: 100%;
+}
+
+form {
+    padding: 10px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+}
+
+.campo label {
+    color: #eee;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 150%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #303448;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.campo input:focus {
+    background-color: #3b425a;
+    border: 1px solid #35b8df;
+}
+
+.campo input::placeholder {
+    color: #bbb;
+}
+
+.botoes {
+    display: flex;
+    gap: 15px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.botoes input {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #090a31;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botoes input:hover {
+    background-color: #168aad;
+    transform: scale(1.03);
+}
+
+@media (max-width: 768px) {
+    .cadastro-container {
+        padding: 30px 20px;
+    }
+
+    .campo input {
+        width: 100%;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+
+    .botoes input {
+        width: 100%;
+    }
+}

@@ -26,8 +26,23 @@ def conectar_banco():
 def index():
     return render_template("index.html")
 
-@app.route("/usuario/criar")
+@app.route("/usuario/criar", methods=["GET", "POST"])
 def criarUser():
+    if request.method == "POST":
+        conexao = conectar_banco()
+        with conexao.cursor() as cursor:
+            nome = request.form.get('usu_nome')
+            email = request.form.get('usu_email')
+            senha = request.form.get('usu_senha')
+            if not nome or not email or not senha:
+                conexao.close()
+                return render_template("criarUser.html", erro="Esta faltando campos para serem preenchidos")
+            cursor.execute(
+                "INSERT INTO usuarios (usu_nome, usu_email, usu_senha) VALUES (%s, %s, %s)",
+                (nome, email, senha))
+            conexao.commit()
+        conexao.close()
+        return redirect(url_for('loginUser'))
     return render_template("criarUser.html")
 
 @app.route("/pedidos")

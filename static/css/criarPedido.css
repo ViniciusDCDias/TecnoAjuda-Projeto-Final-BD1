@@ -1,3 +1,98 @@
-main{
-    background-color: bisque;
+main {
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.formulario_total {
+    width: 100%;
+    max-width: 600px;
+    background-color: #191c2b;
+    padding: 30px;
+    border-radius: 10px;
+    color: #eee;
+}
+
+.formulario_total h2 {
+    font-family: "Oswald", sans-serif;
+    color: #feffff;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 25px;
+}
+
+fieldset {
+    border: 1px solid #f7f7f7;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+legend {
+    color: #ffffff;
+    padding: 0 10px;
+    font-size: 18px;
+}
+
+.Nome_email_senha {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.Nome_email_senha label {
+    margin-bottom: 8px;
+    color: #eee;
+}
+
+.Nome_email_senha input {
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #303448;
+    color: #fff;
+    outline: none;
+}
+
+.Nome_email_senha input:focus {
+    border: 1px solid #35b8df;
+    background-color: #3b425a;
+}
+
+.Nome_email_senha input::placeholder {
+    color: #bbb;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.botao {
+    width: 50%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #090a31;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #168aad;
+}
+
+@media (max-width: 600px) {
+    .formulario_total {
+        padding: 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .botao {
+        width: 100%;
+    }
 }
