@@ -1,54 +1,138 @@
-main{
-    padding: 20px;
+
+* {
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+    color: #eee;
+    box-sizing: border-box;
 }
 
-.formulario_total{
-    justify-items: center;
-    align-content: right;
+body {
+    font-family: "Lato", sans-serif;
+    background: linear-gradient(#000000, #242424) no-repeat;
+    font-weight: 400;
+}
+
+
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background-color: #090a31;
+    padding: 10px;
+    gap: 20px;
+}
+
+nav a {
+    text-align: center;
+    padding: 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #168aad;
+}
+
+section {
+    background-color: #191c2b;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+section h2 {
+    font-family: "Oswald", sans-serif;
+    color: #f8fbfc;
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+section p {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+main {
+    padding: 30px 20px;
+}
+
+.formulario_total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     padding: 3rem 20rem;
-    background-color: bisque;
+    background-color: #191c2b;
     border-radius: 20px;
+    margin: 30px auto;
+    color: #eee;
 }
 
-h2{
-    color: #222;
+.formulario_total h2 {
+    color: #ebf0f1;
+    margin-bottom: 20px;
 }
 
-form{
+form {
     padding: 10px;
 }
 
-fieldset{
+fieldset {
     padding: 10px;
     border: none;
 }
 
-fieldset div{
+fieldset div {
     padding: 10px;
 }
 
-div input{
+div input {
     width: 150%;
     padding: 10px;
     border: none;
-    border-radius: 10px;
-    background-color: rgba(66, 66, 66, 0.315);
-    transition: .3s;
+    border-radius: 8px;
+    background-color: #303448;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
 }
 
-div input:hover{
+div input:focus {
+    background-color: #3b425a;
+    border: 1px solid #35b8df;
+}
+
+div input:hover {
     transform: scale(1.05);
 }
 
-div input[type="submit"],div input[type="reset"]{
+div input[type="submit"],
+div input[type="reset"] {
     margin: 1px 10px;
-    background-color: #0e0e35;
+    background-color: #090a31;
+    color: #fff;
+    cursor: pointer;
 }
+
 div input[type="submit"]:hover,
 div input[type="reset"]:hover {
+    background-color: #168aad;
     transform: scale(1.1);
 }
 
-div label{
-    color: #222;
+div label {
+    color: #eee;
+}
+
+@media (max-width: 600px) {
+    .formulario_total {
+        padding: 20px;
+    }
+
+    div input {
+        width: 100%;
+    }
 }

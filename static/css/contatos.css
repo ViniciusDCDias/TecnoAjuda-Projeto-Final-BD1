@@ -1,0 +1,39 @@
+
+.contatos-container {
+    width: 80%;
+    margin: 30px auto;
+}
+
+.contatos-container h1 {
+    color: #35b8df;
+    text-align: center;
+}
+
+.subtitulo {
+    color: white;
+    text-align:center;
+}
+
+.lista-contatos {
+    margin-top: 25px;
+}
+
+.item-contato {
+    background: #191c2b;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 45px;
+}
+
+.item-contato h2 {
+    color: #35b8df;
+}
+
+.item-contato p,
+.item-contato a {
+    color: white;
+}
+
+.item-contato a {
+    text-decoration: none;
+}

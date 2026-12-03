@@ -1,1 +1,39 @@
+
 {% extends "base.html" %}
+
+{% block title %}Criar Usuário - TecnoAjuda{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/criarUser.css') }}">
+
+<div class="cadastro-container">
+    <h2><b>Criar Usuário</b></h2>
+
+    <div class="formulario-cadastro">
+        <form action="" method="post">
+
+            <div class="campo">
+                <label for="nome"><b>Nome:</b></label>
+                <input type="text" id="nome" name="usu_nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="campo">
+                <label for="email"><b>Email:</b></label>
+                <input type="email" id="email" name="usu_email" placeholder="Digite seu email" required>
+            </div>
+
+            <div class="campo">
+                <label for="senha"><b>Senha:</b></label>
+                <input type="password" id="senha" name="usu_senha" placeholder="Digite sua senha" required>
+            </div>
+
+            <div class="botoes">
+                <input type="submit" value="Cadastrar" class="btn-cadastrar">
+                <input type="reset" value="Limpar" class="btn-limpar">
+            </div>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

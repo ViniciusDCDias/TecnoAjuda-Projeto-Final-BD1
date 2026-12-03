@@ -1,32 +1,32 @@
+
 {% extends "base.html" %}
 {% block head %}
-<link rel="stylesheet" href="{{ url_for('static',filename='css/index.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
 {% endblock %}
-
 {% block title %}Inicio - TecnoAjuda{% endblock %}
-
 {% block content %}
-        <h2><i><B>Bem-vindo ao nosso site!</B></i></h2>
-        <p>O TecnoAjuda foi criado para ajudar pessoas que têm problemas ou dificuldades com a tecnologia, como computadores, celulares, programas, aplicativos e outros aparelhos. Sabemos que esses problemas podem acontecer a qualquer momento e que nem sempre é fácil encontrar uma solução, principalmente para quem não entende muito do assunto.
+<div class="apresentacao-grupo">
+    <img src="{{ url_for('static', filename='fotos/Foto grupo.jpeg') }}" alt="Foto do grupo TecnoAjuda">
 
-Por isso, nosso objetivo é criar um espaço onde as pessoas possam tirar dúvidas, encontrar dicas e aprender a resolver problemas de um jeito simples e fácil. Queremos ajudar tanto com situações do dia a dia, como problemas com a internet, configurações do celular e instalação de programas, quanto com outras dificuldades que podem surgir ao usar a tecnologia.
+    <div class="legenda-grupo">
+        <h2><i><b>Quem somos?</b></i></h2>
+<p>Somos três estudantes do Ensino Médio da escola ETEC Professora Ilza Nascimento Pintus: Vinicius Duarte, Samuel Guimarães e Matheus Nascimento. Juntos, tivemos a ideia de desenvolver um aplicativo para ajudar pessoas que têm dificuldades com tecnologia e precisam de uma orientação para resolver problemas do dia a dia.</p>
+<p>Nosso aplicativo foi criado pensando em facilitar a vida dos usuários, oferecendo um espaço onde eles podem registrar suas dificuldades e buscar ajuda de forma simples e rápida.</p>
+<p>Durante o desenvolvimento do projeto, tivemos a oportunidade de colocar em prática nossos conhecimentos de programação, aprender coisas novas e trabalhar em equipe. Mesmo sendo estudantes, buscamos criar algo que realmente possa ajudar outras pessoas.</p>
+<p>Nosso principal objetivo é mostrar que a tecnologia pode estar ao alcance de todos e que, com uma boa ideia e trabalho em equipe, podemos desenvolver soluções que fazem a diferença.</p>
+    </div>
+</div>
+<br>
+<h2><i><b>Bem-vindo ao nosso site!</b></i></h2>
+<p>O TecnoAjuda foi criado para ajudar pessoas que têm problemas ou dificuldades com a tecnologia, como computadores, celulares, programas, aplicativos e outros aparelhos. Sabemos que esses problemas podem acontecer a qualquer momento e que nem sempre é fácil encontrar uma solução, principalmente para quem não entende muito do assunto.</p>
+<p>Por isso, nosso objetivo é criar um espaço onde as pessoas possam tirar dúvidas, encontrar dicas e aprender a resolver problemas de um jeito simples e fácil. Queremos ajudar tanto com situações do dia a dia, como problemas com a internet, configurações do celular e instalação de programas, quanto com outras dificuldades que podem surgir ao usar a tecnologia.</p>
+<p>Também queremos mostrar que não é preciso ser um especialista para aprender a usar melhor os aparelhos e programas. Com informações claras e uma boa orientação, muitas coisas podem ser resolvidas sem tanta dificuldade.</p>
+<p>Assim, o TecnoAjuda busca facilitar a vida de quem precisa de ajuda, tornando a tecnologia mais simples e acessível para todos.</p>
+<br>
+<h2><i><b>Como funciona?</b></i></h2>
+<p>No TecnoAjuda, o usuário poderá criar uma conta e fazer login para utilizar o site. Depois, poderá registrar um pedido explicando o problema que está tendo com seu computador, celular ou outro aparelho. Assim, poderá pedir ajuda e receber orientações para tentar resolver a situação. A ideia é tornar esse processo mais simples, ajudando as pessoas a encontrar soluções para suas dificuldades com a tecnologia.</p>
+<br>
+<h2><i><b>Nosso objetivo</b></i></h2>
+<p>Nosso objetivo é ajudar as pessoas a resolverem problemas relacionados à tecnologia de forma simples e prática. Queremos oferecer um espaço onde todos possam tirar suas dúvidas, pedir ajuda e encontrar orientações sem complicação, tornando o uso de computadores, celulares e outros aparelhos mais fácil no dia a dia.</p>
 
-Também queremos mostrar que não é preciso ser um especialista para aprender a usar melhor os aparelhos e programas. Com informações claras e uma boa orientação, muitas coisas podem ser resolvidas sem tanta dificuldade.
-
-Assim, o TecnoAjuda busca facilitar a vida de quem precisa de ajuda, tornando a tecnologia mais simples e acessível para todos.</p>
-        <br><h2><i><b>Como funciona?</b></i></h2>
-        <p>No TecnoAjuda, o usuário poderá criar uma conta e fazer login para utilizar o site. Depois, poderá registrar um pedido explicando o problema que está tendo com seu computador, celular ou outro aparelho. Assim, poderá pedir ajuda e receber orientações para tentar resolver a situação. A ideia é tornar esse processo mais simples, ajudando as pessoas a encontrar soluções para suas dificuldades com a tecnologia.</p>
-        <br><h2><i><b>Nosso objetivo</b></i></h2>
-        <p><p>
-    Nosso objetivo é ajudar as pessoas a resolverem problemas relacionados à tecnologia de forma simples e prática. Queremos oferecer um espaço onde todos possam tirar suas dúvidas, pedir ajuda e encontrar orientações sem complicação, tornando o uso de computadores, celulares e outros aparelhos mais fácil no dia a dia.
-</p></p>
-       <br><h2><i><b>Quem somos?</b></i></h2>
-       <p><p>
-  
-Somos três estudantes do Ensino Médio da escola ETEC proefessora Ilza Nascimento Pintus: Vinicius Duarte, Samuel Guimarães e Matheus Nascimento. Juntos, tivemos a ideia de desenvolver um aplicativo para ajudar pessoas que têm dificuldades com tecnologia e precisam de uma orientação para resolver problemas do dia a dia.
-Nosso aplicativo foi criado pensando em facilitar a vida dos usuários, oferecendo um espaço onde eles podem registrar suas dificuldades e buscar ajuda de forma simples e rápida.
-Durante o desenvolvimento do projeto, tivemos a oportunidade de colocar em prática nossos conhecimentos de programação, aprender coisas novas e trabalhar em equipe. Mesmo sendo estudantes, buscamos criar algo que realmente possa ajudar outras pessoas.
-Nosso principal objetivo é mostrar que a tecnologia pode estar ao alcance de todos e que, com uma boa ideia e trabalho em equipe, podemos desenvolver soluções que fazem a diferença. 
-
-       </p></p>
 {% endblock %}

@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Contatos - TecnoAjuda{% endblock %}
@@ -6,31 +7,38 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/contatos.css') }}">
 
 <div class="contatos-container">
-    <h1><B>Contatos</B></h1>
-    
+    <h1>Contatos</h1>
+    <p class="subtitulo">Entre em contato com nossa equipe.</p>
+
     <div class="lista-contatos">
+
         <div class="item-contato">
-            <span class="label"><b><i>Email</i></b>:</span>
+            <h2>Email</h2>
+
             <div class="lista-emails">
-                <a href="mailto:guimarsamuel@gmail.com"><i><b>Samuel Guimarães:</b></i> guimarsamuel@gmail.com</a><p></p>
-                <a href="mailto:math.ag.nasc@gmail.com"><i><b>Matheus Nascimento:</b></i> math.ag.nasc@gmail.com</a><p></p>
-                <a href="mailto:viniciusdcenzi@gmail.com"><i><b>Vinicius Duarte:</b></i> viniciusdcenzi@gmail.com</a>
-           
+                <p><b>Samuel Guimarães:</b></p>
+                <a href="mailto:guimarsamuel@gmail.com">guimarsamuel@gmail.com</a>
+
+                <p><b>Matheus Nascimento:</b></p>
+                <a href="mailto:math.ag.nasc@gmail.com">math.ag.nasc@gmail.com</a>
+
+                <p><b>Vinicius Duarte:</b></p>
+                <a href="mailto:viniciusdcenzi@gmail.com">viniciusdcenzi@gmail.com</a>
             </div>
         </div>
-<br>
-<div class="item-contato">
-            <span class="label"><b>Professor auxiliador:</b></span>
-             Jean Carlos Lourenço Costa
+
+        <div class="item-contato">
+            <h2>Professor auxiliador</h2>
+            <p>Jean Carlos Lourenço Costa</p>
         </div>
-    </div>
-</div>
-        <br><div class="item-contato">
-            <span class="label"><b>GitHub:</b></span>
+
+        <div class="item-contato">
+            <h2>GitHub</h2>
             <a href="https://github.com/ViniciusDCDias/TecnoAjuda-Projeto-Final-BD1" target="_blank" rel="noopener noreferrer">
                 ViniciusDCDias/TecnoAjuda-Projeto-Final-BD1
             </a>
         </div>
+
     </div>
 </div>
 {% endblock %}
